@@ -12,13 +12,7 @@ load_words = open("words.txt", "r").read().splitlines()
 #Get random index and select a word from the list
 random_index = randint(0, len(load_words) - 1)
 pick_secret = load_words[random_index]
-print(pick_secret)
-
-# Get word from user
-get_guess = input("Enter your guess: ")
-
-#Sets string to lowercase and strips \n and whitespace from the string
-guess = get_guess.lower().strip()
+#print(pick_secret)
 
 def check_guess(guess, pick_secret):
     results = []
@@ -30,9 +24,11 @@ def check_guess(guess, pick_secret):
         else:
             results.append("⬛")
     return results
+#print(check_guess("apple", pick_secret))
 
 count = 0
 
+# Play game for 6 attempts loop
 for attempt in range(6):
     count += 1
     guess = input("Enter your guess: ").lower().strip()
